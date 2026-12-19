@@ -14,9 +14,16 @@
 		
 		
 		
-			<lastBuildDate>Tue, 27 Oct 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Fortified Workshop</title>
+				<link>http://localhost:1313/posts/fortified_workshop/</link>
+				<pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate><author>megaprime0207@gmail.com (0x3nigma)</author>
+				<guid>http://localhost:1313/posts/fortified_workshop/</guid>
+				<description>&lt;h3 id=&#34;prepping-the-binary&#34;&gt;Prepping the binary&lt;/h3&gt;&#xA;&lt;p&gt;We see that we are given a custom &lt;code&gt;libc.so.6&lt;/code&gt; and &lt;code&gt;ld-linux-x86-64.so.2&lt;/code&gt; file. So I first patched the binary to use these files&#xA;instead of using my default system files using :&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;patchelf --set-interpreter &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;$PWD&lt;span style=&#34;color:#e6db74&#34;&gt;/ld-linux-x86-64.so.2&amp;#34;&lt;/span&gt; workshop&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;patchelf --set-rpath &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#39;$ORIGIN&amp;#39;&lt;/span&gt; workshop&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;checking-the-protections&#34;&gt;Checking the protections&lt;/h3&gt;&#xA;&lt;p&gt;Checking the protections in the binary using&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;pwn checksec ./workshop&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;reveals that all the modern protections are turned by default:&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;http://localhost:1313/Images/for.png&#34; alt=&#34;alt&#34;&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;So as we can see that the binary has stack canary turned on which means stack overflow is going to be a problem for us.&lt;/li&gt;&#xA;&lt;li&gt;Also the binary is compiled with FULL RELRO which means overwriting the GOT table and .fini_array sections is out of the&#xA;question.&lt;/li&gt;&#xA;&lt;li&gt;Also NX is turned on which means that we cannot inject shellcode into the binary for arbitrary code execution.&lt;/li&gt;&#xA;&lt;li&gt;Also PIE is enabled which means we don&amp;rsquo;t know the runtime address of the binary.&lt;/li&gt;&#xA;&lt;li&gt;FORTIFY is turned on , and also the challenge name contains that so that maybe something we can work with.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;testing-random-strings&#34;&gt;Testing random strings:&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;http://localhost:1313/Images/fortify2.png&#34; alt=&#34;alt&#34;&gt;&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>PoisonNullByte</title>
 				<link>http://localhost:1313/posts/poisonnullbyte/</link>
