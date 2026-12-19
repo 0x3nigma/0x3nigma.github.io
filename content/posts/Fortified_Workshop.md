@@ -67,7 +67,7 @@ My plan is as follows :
 - Then we will leak the stack address where the return address of the current frame is stored.
 - Overwrite the return address with the address of the `deliver_nice_list` using the format string vulnerability.
 
-To get the various leaks , I leaked the entire stack using many sequential `%p`s and then compared the given output addresses
+To get the various leaks , I leaked the entire stack using many sequential `%p`'s and then compared the given output addresses
 to see if any of them leaked the runtime address of the binary and any kind of stack address using gdb.
 From the output I found 2 interesting values, the 71st leaked address gave us the runtime address of the `deliver_nice_list` function and the 76th address gives us a stack address that is always 0x110 above the address where the return address is stored.
 
