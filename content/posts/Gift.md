@@ -43,7 +43,7 @@ In GIF format, `! (0x21)` identifies an extension block. The program skips these
 
 After that, the parser then checks for an image descriptor (`0x2C`), which marks the beginning of an image frame. It skips the 9-byte Image Descriptor fields and, if a Local Color Table is present, skips that as well. After that, it reads the LZW Minimum Code Size byte and proceeds to process the image data. GIF stores image data in LZW compressed format.
 
-The program then extracts the compressed image data from its sub-blocks and concatenates them into a single `lzw` buffer. It continues reading sub-blocks until it encounters a zero-length terminator. Once the data is collected, the LZW decompression routine is initialized.
+The program then extracts the compressed image data from its sub-blocks and concatenates them into a single `lzw` buffer. It continues reading sub-blocks until it encounters a zero-length terminator. 
 
 Once the program has extracted all image data the program initializes the LZW decoder. The code to initialize is here :
 
