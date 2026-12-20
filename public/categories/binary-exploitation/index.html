@@ -107,7 +107,7 @@ instead of using my default system files using :</p>
 </span></span></code></pre></div><h3 id="checking-the-protections">Checking the protections</h3>
 <p>Checking the protections in the binary using</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>pwn checksec ./workshop
-</span></span></code></pre></div><p>reveals that all the modern protections are turned by default:</p>
+</span></span></code></pre></div><p>reveals that all the modern protections are turned on by default:</p>
 <p><img src="/Images/for.png" alt="alt"></p>
 <ul>
 <li>So as we can see that the binary has stack canary turned on which means stack overflow is going to be a problem for us.</li>
@@ -115,7 +115,7 @@ instead of using my default system files using :</p>
 question.</li>
 <li>Also NX is turned on which means that we cannot inject shellcode into the binary for arbitrary code execution.</li>
 <li>Also PIE is enabled which means we don&rsquo;t know the runtime address of the binary.</li>
-<li>FORTIFY is turned on , and also the challenge name contains that so that maybe something we can work with.</li>
+<li>FORTIFY is turned on , and also the challenge name contains that so that may be something we can work with.</li>
 </ul>
 <h3 id="testing-random-strings">Testing random strings:</h3>
 <p><img src="/Images/fortify2.png" alt="alt"></p>

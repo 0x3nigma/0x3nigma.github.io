@@ -23,7 +23,7 @@ Checking the protections in the binary using
 pwn checksec ./workshop
 
 ```
-reveals that all the modern protections are turned by default:
+reveals that all the modern protections are turned on by default:
 
 ![alt](/Images/for.png)
 
@@ -32,7 +32,7 @@ reveals that all the modern protections are turned by default:
 question.
 - Also NX is turned on which means that we cannot inject shellcode into the binary for arbitrary code execution.
 - Also PIE is enabled which means we don't know the runtime address of the binary.
-- FORTIFY is turned on , and also the challenge name contains that so that maybe something we can work with.
+- FORTIFY is turned on , and also the challenge name contains that so that may be something we can work with.
 
 ### Testing random strings:
 
@@ -69,13 +69,13 @@ My plan is as follows :
 
 To get the various leaks , I leaked the entire stack using many sequential `%p`'s and then compared the given output addresses
 to see if any of them leaked the runtime address of the binary and any kind of stack address using gdb.
-From the output I found 2 interesting values, the 71st leaked address gave us the runtime address of the `deliver_nice_list` function and the 76th address gives us a stack address that is always 0x110 above the address where the return address is stored.
+From the output I found 2 interesting values, the 71st leaked address gave us the runtime address of the `deliver_nice_list` function and the 76th address gave us a stack address that is always 0x110 above the address where the return address is stored.
 
 
 So now that we have 2 addresses we can proceed to the 3rd stage of our exploit. Since we have already exhausted our first shot , we have remaining 7 which means that we can leverage these to write parts of the address at a time instead of all at once.
 I thought of going with writing 2 bytes at a time.
 
-I achived it through this :
+I achieved it through this :
 
 ```python
 def write_2bytes(target, value):

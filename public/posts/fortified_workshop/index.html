@@ -134,7 +134,7 @@ instead of using my default system files using :</p>
 </span></span></code></pre></div><h3 id="checking-the-protections">Checking the protections</h3>
 <p>Checking the protections in the binary using</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>pwn checksec ./workshop
-</span></span></code></pre></div><p>reveals that all the modern protections are turned by default:</p>
+</span></span></code></pre></div><p>reveals that all the modern protections are turned on by default:</p>
 <p><img src="/Images/for.png" alt="alt"></p>
 <ul>
 <li>So as we can see that the binary has stack canary turned on which means stack overflow is going to be a problem for us.</li>
@@ -142,7 +142,7 @@ instead of using my default system files using :</p>
 question.</li>
 <li>Also NX is turned on which means that we cannot inject shellcode into the binary for arbitrary code execution.</li>
 <li>Also PIE is enabled which means we don&rsquo;t know the runtime address of the binary.</li>
-<li>FORTIFY is turned on , and also the challenge name contains that so that maybe something we can work with.</li>
+<li>FORTIFY is turned on , and also the challenge name contains that so that may be something we can work with.</li>
 </ul>
 <h3 id="testing-random-strings">Testing random strings:</h3>
 <p><img src="/Images/fortify2.png" alt="alt"></p>
@@ -169,10 +169,10 @@ function.</p>
 </ul>
 <p>To get the various leaks , I leaked the entire stack using many sequential <code>%p</code>&rsquo;s and then compared the given output addresses
 to see if any of them leaked the runtime address of the binary and any kind of stack address using gdb.
-From the output I found 2 interesting values, the 71st leaked address gave us the runtime address of the <code>deliver_nice_list</code> function and the 76th address gives us a stack address that is always 0x110 above the address where the return address is stored.</p>
+From the output I found 2 interesting values, the 71st leaked address gave us the runtime address of the <code>deliver_nice_list</code> function and the 76th address gave us a stack address that is always 0x110 above the address where the return address is stored.</p>
 <p>So now that we have 2 addresses we can proceed to the 3rd stage of our exploit. Since we have already exhausted our first shot , we have remaining 7 which means that we can leverage these to write parts of the address at a time instead of all at once.
 I thought of going with writing 2 bytes at a time.</p>
-<p>I achived it through this :</p>
+<p>I achieved it through this :</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">write_2bytes</span>(target, value):
 </span></span><span style="display:flex;"><span>    width <span style="color:#f92672">=</span> (value <span style="color:#f92672">-</span> <span style="color:#ae81ff">9</span>) <span style="color:#f92672">&amp;</span> <span style="color:#ae81ff">0xffff</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> width <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>:
