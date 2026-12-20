@@ -14,9 +14,16 @@
 		
 		
 		
-			<lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Gift</title>
+				<link>http://localhost:1313/posts/gift/</link>
+				<pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate><author>megaprime0207@gmail.com (0x3nigma)</author>
+				<guid>http://localhost:1313/posts/gift/</guid>
+				<description>&lt;h3 id=&#34;checking-the-protections&#34;&gt;Checking the protections&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;http://localhost:1313/Images/gift1.png&#34; alt=&#34;alt&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;We see that all the modern protections are turned on.&lt;/p&gt;&#xA;&lt;h3 id=&#34;checking-out-the-binary-in-ghidra&#34;&gt;Checking out the binary in ghidra:&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;http://localhost:1313/Images/gift2.png&#34; alt=&#34;alt&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;From the above code in ghidra we can see that the binary allocates a region of memory on the heap and then gets the runtime&#xA;address of the &lt;code&gt;puts&lt;/code&gt; function and stores it in that memory region. It then opens the file &amp;ldquo;flag.txt&amp;rdquo; and stores its content right next to the previously stored &lt;code&gt;puts&lt;/code&gt; address. If it fails to read the flag then it stores the string &lt;code&gt;flag-missing&lt;/code&gt; there.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Fortified Workshop</title>
 				<link>http://localhost:1313/posts/fortified_workshop/</link>

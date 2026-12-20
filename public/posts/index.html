@@ -80,6 +80,35 @@ Posts | 0x3nigma
   <div role="list">
     
       <div class="postListItem" role="listitem">
+        <a class="postListLink" href="http://localhost:1313/posts/gift/">
+          <div class="postHeader">
+            <span class="postTitle">Gift</span>
+            
+            
+            <time class="postDate" datetime="2026-12-20">2026-12-20</time>
+          </div>
+          
+          
+          
+          
+          
+          <div class="readingTime">
+            reading time: 7 minutes
+          </div>
+          
+        </a>
+        <div class="postExcerpt">
+          <h3 id="checking-the-protections">Checking the protections</h3>
+<p><img src="/Images/gift1.png" alt="alt"></p>
+<p>We see that all the modern protections are turned on.</p>
+<h3 id="checking-out-the-binary-in-ghidra">Checking out the binary in ghidra:</h3>
+<p><img src="/Images/gift2.png" alt="alt"></p>
+<p>From the above code in ghidra we can see that the binary allocates a region of memory on the heap and then gets the runtime
+address of the <code>puts</code> function and stores it in that memory region. It then opens the file &ldquo;flag.txt&rdquo; and stores its content right next to the previously stored <code>puts</code> address. If it fails to read the flag then it stores the string <code>flag-missing</code> there.</p>
+        </div>
+      </div>
+    
+      <div class="postListItem" role="listitem">
         <a class="postListLink" href="http://localhost:1313/posts/fortified_workshop/">
           <div class="postHeader">
             <span class="postTitle">Fortified Workshop</span>
